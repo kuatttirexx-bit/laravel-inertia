@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+// Mengimpor tipe aplikasi Laravel untuk kebutuhan bootstrap.
+use Illuminate\Foundation\Application;
+// Mengimpor pembaca argumen baris perintah Symfony.
+use Symfony\Component\Console\Input\ArgvInput;
+
+// Menandai waktu mulai eksekusi Artisan.
+define('LARAVEL_START', microtime(true));
+
+// Composer membuat autoloader agar kelas aplikasi dan dependensi dapat dimuat.
+require __DIR__.'/vendor/autoload.php';
+
+/** @var Application $app */
+// Bootstrap aplikasi Laravel sebelum perintah Artisan dijalankan.
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+// Menangani argumen CLI dan memilih perintah Artisan yang diminta.
+$status = $app->handleCommand(new ArgvInput);
+
+// Mengembalikan kode keluar proses sesuai hasil eksekusi perintah.
+exit($status);
